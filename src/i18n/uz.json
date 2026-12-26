@@ -206,7 +206,7 @@
       "Chilonzor / Asosiy ko‘cha punkti — 10:00–20:00 (Bepul)",
       "Kuryer orqali uyga yetkazish — 1 kun ichida"
     ],
-    "aboutText": "kh1kmatof market — Vue 3, Pinia va zamonaviy web texnologiyalari asosida yaratilgan qulay internet-do‘kon platformasi.",
+    "aboutText": "kh1kmatof vue — Vue 3, Pinia va zamonaviy web texnologiyalari asosida yaratilgan qulay internet-do‘kon platformasi.",
     "partnerText": "Hamkorlik va loyihalar bo‘yicha GitHub yoki Telegram (@kh1kmatof) orqali bog‘lanishingiz mumkin.",
     "dangerZone": "Ma’lumotlarni boshqarish",
     "clearLocalData": "Mahalliy xotirani tozalash",
@@ -237,14 +237,14 @@
     "basket": "Savat",
     "contactUs": "Biz bilan bog‘lanish",
     "forSellers": "Tadbirkorlarga",
-    "sellOnMarket": "kh1kmatof marketda soting",
+    "sellOnMarket": "kh1kmatof vue’da soting",
     "sellerCabinet": "Sotuvchi kabinetiga kirish",
     "openPickup": "Topshirish punktini ochish",
     "downloadApp": "Ilovani yuklab olish",
     "socialsTitle": "kh1kmatof ijtimoiy tarmoqlarda",
     "privacyPolicy": "Maxfiylik kelishuvi",
     "userAgreement": "Foydalanuvchi kelishuvi",
-    "copyright": "© {year} kh1kmatof market. Barcha huquqlar himoyalangan."
+    "copyright": "© {year} kh1kmatof vue. Barcha huquqlar himoyalangan."
   },
   "errors": {
     "loadProducts": "Mahsulotlarni yuklashda xatolik yuz berdi",

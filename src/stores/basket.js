@@ -2,17 +2,18 @@ import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import { useOrdersStore } from './orders'
 
-const STORAGE_KEY = 'market_basket'
+const STORAGE_KEY = 'vue_market_basket'
 
 export const useBasketStore = defineStore('basket', () => {
-  // Store ichida chaqirilishi shart
   const ordersStore = useOrdersStore()
   const getMaxStock = (product) => ordersStore.getAvailableStock(product)
 
   const loadFromStorage = () => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : []
+      if (!saved) return []
+      const parsed = JSON.parse(saved)
+      return Array.isArray(parsed) ? parsed : []
     } catch {
       return []
     }
@@ -20,7 +21,6 @@ export const useBasketStore = defineStore('basket', () => {
 
   const items = ref(loadFromStorage())
 
-  // Har qanday o'zgarishda localStorage ga avtomatik saqlash
   watch(
     items,
     (newItems) => {
@@ -38,7 +38,6 @@ export const useBasketStore = defineStore('basket', () => {
     return found ? found.quantity : 0
   }
 
-  // Savatchaga qo'shish (stock dan oshib ketmaydi)
   const addToBasket = (product) => {
     const maxStock = getMaxStock(product)
     if (maxStock <= 0) return
@@ -58,7 +57,6 @@ export const useBasketStore = defineStore('basket', () => {
     })
   }
 
-  // Sonini oshirish (max stock da to'xtaydi)
   const increaseQty = (id) => {
     const existing = findItem(id)
     if (!existing) return
@@ -69,7 +67,6 @@ export const useBasketStore = defineStore('basket', () => {
     }
   }
 
-  // Sonini kamaytirish (1 dan pastga tushsa savatdan olib tashlanadi)
   const decreaseQty = (id) => {
     const existing = findItem(id)
     if (!existing) return
@@ -93,7 +90,6 @@ export const useBasketStore = defineStore('basket', () => {
     items.value = []
   }
 
-  // Checkbox (tanlash) funksiyalari
   const toggleSelect = (id) => {
     const existing = findItem(id)
     if (existing) {
@@ -112,7 +108,6 @@ export const useBasketStore = defineStore('basket', () => {
     })
   }
 
-  // Umumiy hisob-kitoblar
   const totalTypes = computed(() => items.value.length)
 
   const selectedItems = computed(() => items.value.filter((item) => item.selected))
@@ -148,7 +143,6 @@ export const useBasketStore = defineStore('basket', () => {
     return diff > 0 ? Number(diff.toFixed(2)) : 0
   })
 
-  // Sonni input orqali to'g'ridan-to'g'ri o'zgartirish (1..maxStock oralig'ida)
   const setQuantity = (id, value) => {
     const existing = findItem(id)
     if (!existing) return

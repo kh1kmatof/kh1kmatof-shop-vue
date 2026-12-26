@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
 
-const STORAGE_KEY = 'market_user'
+const STORAGE_KEY = 'vue_market_user'
 
 export const REGION_KEYS = [
   'toshkent',
@@ -23,8 +23,8 @@ export const REGION_KEYS = [
 const defaultProfile = {
   name: 'kh1kmatof',
   username: '@kh1kmatof',
-  phone: '+998 90 123 45 67',
-  email: 'kh1kmatof@market.uz',
+  phone: '+998 77 712 07 19',
+  email: 'kh1kmatof.official@gmail.com',
   region: 'toshkent',
 }
 
@@ -34,6 +34,9 @@ export const useUserStore = defineStore('user', () => {
       const saved = localStorage.getItem(STORAGE_KEY)
       if (!saved) return { ...defaultProfile }
       const parsed = JSON.parse(saved)
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { ...defaultProfile }
+      }
       return {
         ...defaultProfile,
         ...parsed,

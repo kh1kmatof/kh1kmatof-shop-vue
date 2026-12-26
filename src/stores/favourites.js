@@ -1,13 +1,15 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 
-const STORAGE_KEY = 'market_favourites'
+const STORAGE_KEY = 'vue_market_favourites'
 
 export const useFavouritesStore = defineStore('favourites', () => {
   const loadFromStorage = () => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : []
+      if (!saved) return []
+      const parsed = JSON.parse(saved)
+      return Array.isArray(parsed) ? parsed : []
     } catch {
       return []
     }
@@ -15,7 +17,6 @@ export const useFavouritesStore = defineStore('favourites', () => {
 
   const items = ref(loadFromStorage())
 
-  // Har qanday o'zgarishda localStorage ga avtomatik saqlanadi
   watch(
     items,
     (newItems) => {

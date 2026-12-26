@@ -1,21 +1,34 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 
-const ORDERS_KEY = 'market_orders'
-const REVIEWS_KEY = 'market_custom_reviews'
+const ORDERS_KEY = 'vue_market_orders'
+const REVIEWS_KEY = 'vue_market_custom_reviews'
 
 export const useOrdersStore = defineStore('orders', () => {
-  const loadJson = (key, fallback) => {
+  const loadArray = (key) => {
     try {
       const saved = localStorage.getItem(key)
-      return saved ? JSON.parse(saved) : fallback
+      if (!saved) return []
+      const parsed = JSON.parse(saved)
+      return Array.isArray(parsed) ? parsed : []
     } catch {
-      return fallback
+      return []
     }
   }
 
-  const orders = ref(loadJson(ORDERS_KEY, []))
-  const customReviews = ref(loadJson(REVIEWS_KEY, {}))
+  const loadObject = (key) => {
+    try {
+      const saved = localStorage.getItem(key)
+      if (!saved) return {}
+      const parsed = JSON.parse(saved)
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}
+    } catch {
+      return {}
+    }
+  }
+
+  const orders = ref(loadArray(ORDERS_KEY))
+  const customReviews = ref(loadObject(REVIEWS_KEY))
 
   watch(
     orders,
@@ -50,7 +63,7 @@ export const useOrdersStore = defineStore('orders', () => {
 
   const addReview = (productId, { orderId, reviewerName, rating, comment, productTitle, productThumbnail }) => {
     const key = String(productId)
-    if (!customReviews.value[key]) {
+    if (!Array.isArray(customReviews.value[key])) {
       customReviews.value[key] = []
     }
 
@@ -72,7 +85,8 @@ export const useOrdersStore = defineStore('orders', () => {
   }
 
   const getReviewsByProduct = (productId) => {
-    return customReviews.value[String(productId)] || []
+    const list = customReviews.value[String(productId)]
+    return Array.isArray(list) ? list : []
   }
 
   const getOrderItemReview = (orderId, productId) => {
@@ -83,12 +97,13 @@ export const useOrdersStore = defineStore('orders', () => {
   const allUserReviews = computed(() => {
     const list = []
     for (const [productId, reviews] of Object.entries(customReviews.value)) {
+      if (!Array.isArray(reviews)) continue
       for (const r of reviews) {
         let title = r.productTitle
         let thumbnail = r.productThumbnail
         if (!title || !thumbnail) {
           for (const order of orders.value) {
-            const found = order.items.find((i) => String(i.id) === String(productId))
+            const found = order.items?.find((i) => String(i.id) === String(productId))
             if (found) {
               title = title || found.title
               thumbnail = thumbnail || found.thumbnail
@@ -109,7 +124,7 @@ export const useOrdersStore = defineStore('orders', () => {
 
   const getPurchasedCount = (productId) => {
     return orders.value.reduce((total, order) => {
-      const found = order.items.find((item) => item.id === productId)
+      const found = order.items?.find((item) => item.id === productId)
       return total + (found ? Number(found.quantity) : 0)
     }, 0)
   }

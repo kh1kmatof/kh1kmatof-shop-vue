@@ -206,7 +206,7 @@
       "Чиланзар / Главный проспект — 10:00–20:00 (Бесплатно)",
       "Курьерская доставка до двери — за 1 день"
     ],
-    "aboutText": "kh1kmatof market — современный интернет-магазин, созданный на базе Vue 3, Pinia и Vite.",
+    "aboutText": "kh1kmatof vue — современный интернет-магазин, созданный на базе Vue 3, Pinia и Vite.",
     "partnerText": "По вопросам сотрудничества и проектов пишите в Telegram (@kh1kmatof) или на GitHub.",
     "dangerZone": "Управление данными",
     "clearLocalData": "Очистить локальные данные",
@@ -237,14 +237,14 @@
     "basket": "Корзина",
     "contactUs": "Связаться с нами",
     "forSellers": "Предпринимателям",
-    "sellOnMarket": "Продавайте на kh1kmatof market",
+    "sellOnMarket": "Продавайте на kh1kmatof vue",
     "sellerCabinet": "Вход для продавцов",
     "openPickup": "Открыть пункт выдачи",
     "downloadApp": "Скачать приложение",
     "socialsTitle": "kh1kmatof в соцсетях",
     "privacyPolicy": "Политика конфиденциальности",
     "userAgreement": "Пользовательское соглашение",
-    "copyright": "© {year} kh1kmatof market. Все права защищены."
+    "copyright": "© {year} kh1kmatof vue. Все права защищены."
   },
   "errors": {
     "loadProducts": "Ошибка при загрузке товаров",

@@ -103,33 +103,16 @@ const onSearchFocus = () => {
             <LocationIcon class="location_icon" />
             <span class="location_prefix">{{ t('nav.deliveryCity') }} ·</span>
             <span class="location_name">{{ t(`regions.${userStore.profile.region}`) }}</span>
-            <svg
-              class="location_arrow"
-              :class="{ rotated: isOpen }"
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-            >
-              <path
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="m6 9l6 6l6-6"
-              />
+            <svg class="location_arrow" :class="{ rotated: isOpen }" xmlns="http://www.w3.org/2000/svg" width="16"
+              height="16" viewBox="0 0 24 24">
+              <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="m6 9l6 6l6-6" />
             </svg>
           </button>
 
           <ul v-if="isOpen" class="location_dropdown">
-            <li
-              v-for="regionKey in userStore.regions"
-              :key="regionKey"
-              class="location_item"
-              :class="{ active: regionKey === userStore.profile.region }"
-              @click="selectRegion(regionKey)"
-            >
+            <li v-for="regionKey in userStore.regions" :key="regionKey" class="location_item"
+              :class="{ active: regionKey === userStore.profile.region }" @click="selectRegion(regionKey)">
               {{ t(`regions.${regionKey}`) }}
             </li>
           </ul>
@@ -153,22 +136,13 @@ const onSearchFocus = () => {
     <div class="nav_main">
       <div class="container">
         <RouterLink :to="{ name: 'home' }" class="logo">
-          <img src="/public/favicon.ico" alt="kh1kmatof market" />
-          <span>kh1kmatof market</span>
+          <img src="/vue.svg" alt="kh1kmatof vue" />
+          <span>kh1kmatof vue</span>
         </RouterLink>
 
         <RouterLink to="/category" class="catalog_btn">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="7" height="7" x="3" y="3" rx="1" />
             <rect width="7" height="7" x="14" y="3" rx="1" />
             <rect width="7" height="7" x="14" y="14" rx="1" />
@@ -181,54 +155,25 @@ const onSearchFocus = () => {
         <div class="search_wrapper" ref="searchRef">
           <form class="nav_search" @submit.prevent="handleSearch">
             <span class="mobile_search_icon" aria-hidden="true">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
             </span>
 
-            <input
-              v-model="searchQuery"
-              type="text"
-              class="search_input"
-              :placeholder="t('nav.searchPlaceholder')"
-              @focus="onSearchFocus"
-            />
+            <input v-model="searchQuery" type="text" class="search_input" :placeholder="t('nav.searchPlaceholder')"
+              @focus="onSearchFocus" />
 
-            <button
-              v-if="searchQuery"
-              type="button"
-              class="clear_btn"
-              :aria-label="t('nav.clear')"
-              @click="clearSearch"
-            >
+            <button v-if="searchQuery" type="button" class="clear_btn" :aria-label="t('nav.clear')"
+              @click="clearSearch">
               ×
             </button>
 
             <button type="submit" class="search_btn" aria-label="Search">
               <span v-if="store.searchLoading" class="spinner"></span>
-              <svg
-                v-else
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
@@ -246,12 +191,8 @@ const onSearchFocus = () => {
               </div>
 
               <ul v-else class="search_list">
-                <li
-                  v-for="item in store.searchResults"
-                  :key="item.id"
-                  class="search_item"
-                  @click="goToProduct(item.id)"
-                >
+                <li v-for="item in store.searchResults" :key="item.id" class="search_item"
+                  @click="goToProduct(item.id)">
                   <img :src="item.thumbnail" :alt="item.title" class="search_item_img" />
                   <div class="search_item_info">
                     <span class="search_item_title">{{ item.title }}</span>
